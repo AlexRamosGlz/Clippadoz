@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Modo oscuro por clase (permite toggle manual además del del sistema) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --border: #E3E6EB;
+  --text: #14171C;
+  --text-muted: #5B6472;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --on-accent: #FFFFFF;
+  --success: #15803D;
+  --warning: #B45309;
+  --error: #B91C1C;
+  --offline: #8A93A0;
+}
+
+.dark {
+  --bg: #0E1116;
+  --surface: #161B22;
+  --surface-raised: #1E242D;
+  --border: #2B323C;
+  --text: #E6E9EE;
+  --text-muted: #9AA4B2;
+  --accent: #5B8DEF;
+  --accent-hover: #7AA2F7;
+  --on-accent: #0B1220;
+  --success: #3FB950;
+  --warning: #E3A008;
+  --error: #F87171;
+  --offline: #6B7684;
+}
+
+/* Mapea las variables a utilidades de Tailwind */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-offline: var(--offline);
+}
+
+body {
+  @apply bg-bg text-text;
+}
